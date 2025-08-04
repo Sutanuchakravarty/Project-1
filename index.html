@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Application</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+<div class="quiz-container">
+    <div id="questionBox" class="question">Question text here</div>
+    <div class="options">
+        <label><input type="radio" name="option" value="" id="opt0"> <span id="label0"></span></label>
+        <label><input type="radio" name="option" value="" id="opt1"> <span id="label1"></span></label>
+        <label><input type="radio" name="option" value="" id="opt2"> <span id="label2"></span></label>
+        <label><input type="radio" name="option" value="" id="opt3"> <span id="label3"></span></label>
+    </div>
+
+    <div class="buttons">
+        <button onclick="nextQuestion()">Next</button>
+        <button onclick="showResult()" id="resultBtn" disabled>Show Result</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Which language is used for Android development?",
+        options: ["Java", "Python", "Swift", "C++"],
+        answer: "Java"
+    },
+    {
+        question: "What does JVM stand for?",
+        options: ["Java Variable Method", "Java Virtual Machine", "Joint Virtual Machine", "Java Verified Mode"],
+        answer: "Java Virtual Machine"
+    },
+    {
+        question: "Which of these is not a Java feature?",
+        options: ["Object-Oriented", "Use of pointers", "Platform Independent", "Dynamic"],
+        answer: "Use of pointers"
+    },
+    {
+        question: "Which method is the entry point in Java?",
+        options: ["start()", "run()", "main()", "init()"],
+        answer: "main()"
+    },
+    {
+        question: "Which keyword is used for inheritance?",
+        options: ["implement", "extends", "inherits", "super"],
+        answer: "extends"
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    const q = questions[current];
+    document.getElementById("questionBox").innerText = `Q${current + 1}. ${q.question}`;
+    q.options.forEach((opt, index) => {
+        document.getElementById("label" + index).innerText = opt;
+        document.getElementById("opt" + index).value = opt;
+        document.getElementById("opt" + index).checked = false;
+    });
+}
+
+function getSelectedOption() {
+    const opts = document.getElementsByName("option");
+    for (let opt of opts) {
+        if (opt.checked) {
+            return opt.value;
+        }
+    }
+    return null;
+}
+
+function nextQuestion() {
+    const selected = getSelectedOption();
+    if (selected && selected === questions[current].answer) {
+        score++;
+    }
+
+    current++;
+    if (current < questions.length) {
+        loadQuestion();
+        if (current === questions.length - 1) {
+            document.getElementById("resultBtn").disabled = false;
+        }
+    } else {
+        document.getElementById("resultBtn").disabled = false;
+    }
+}
+
+function showResult() {
+    const selected = getSelectedOption();
+    if (selected && selected === questions[current - 1].answer) {
+        score++;
+    }
+
+    let feedback = "";
+    if (score === questions.length) feedback = "Excellent!";
+    else if (score >= 3) feedback = "Good Job!";
+    else feedback = "Keep Practicing!";
+
+    alert(`Your score: ${score}/${questions.length}\nFeedback: ${feedback}`);
+    location.reload(); // Restart the quiz
+}
+
+// Initial load
+loadQuestion();
+</script>
+
+</body>
+</html>
